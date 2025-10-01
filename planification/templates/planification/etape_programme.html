@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-list-alt"></i> Étape 5: Programme Pédagogique</h1>
+    <a href="{% url 'etape_cout' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<!-- Barre de progression -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="step-progress">
+            <div class="step completed">1</div>
+            <div class="step completed">2</div>
+            <div class="step completed">3</div>
+            <div class="step completed">4</div>
+            <div class="step active">5</div>
+            <div class="step">6</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Structure du Programme Pédagogique</h5>
+        
+        <form method="post" id="programmeForm">
+            {% csrf_token %}
+            
+            <!-- Séquences pédagogiques -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Séquences Pédagogiques</h6>
+                <div id="sequences-container">
+                    <div class="sequence-card card mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label class="form-label">Ordre</label>
+                                    <input type="number" name="sequence_ordre[]" class="form-control" min="1" value="1" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Intitulé</label>
+                                    <input type="text" name="sequence_intitule[]" class="form-control" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Durée (h)</label>
+                                    <input type="number" name="sequence_duree[]" class="form-control" step="0.5" min="0.5" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Méthode</label>
+                                    <select name="sequence_methode[]" class="form-select" required>
+                                        <option value="EX">Exposé interactif</option>
+                                        <option value="AT">Atelier pratique</option>
+                                        <option value="CI">Classe inversée</option>
+                                        <option value="EC">Étude de cas</option>
+                                        <option value="SJ">Serious game</option>
+                                        <option value="CO">Co-développement</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <label class="form-label">Objectif de la séquence</label>
+                                    <textarea name="sequence_objectif[]" class="form-control" rows="2" required></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Supports & Activités</label>
+                                    <textarea name="sequence_supports[]" class="form-control" rows="2" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-outline-primary btn-sm" id="ajouter-sequence">
+                    <i class="fas fa-plus"></i> Ajouter une séquence
+                </button>
+            </div>
+
+            <!-- Compétences visées -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Compétences Visées</h6>
+                <div class="mb-3">
+                    <label class="form-label">Sélectionner les compétences cibles</label>
+                    <div id="competences-container">
+                        <!-- Seront ajoutées dynamiquement -->
+                    </div>
+                    <div class="form-text">Définissez les compétences spécifiques que la formation doit développer</div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'etape_cout' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Précédent
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// JavaScript pour gérer les séquences dynamiques
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('sequences-container');
+    const btnAjouter = document.getElementById('ajouter-sequence');
+    
+    let sequenceCount = 1;
+    
+    btnAjouter.addEventListener('click', function() {
+        sequenceCount++;
+        const newSequence = `
+            <div class="sequence-card card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0">Séquence ${sequenceCount}</h6>
+                        <button type="button" class="btn btn-sm btn-outline-danger supprimer-sequence">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label class="form-label">Ordre</label>
+                            <input type="number" name="sequence_ordre[]" class="form-control" min="1" value="${sequenceCount}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Intitulé</label>
+                            <input type="text" name="sequence_intitule[]" class="form-control" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Durée (h)</label>
+                            <input type="number" name="sequence_duree[]" class="form-control" step="0.5" min="0.5" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Méthode</label>
+                            <select name="sequence_methode[]" class="form-select" required>
+                                <option value="EX">Exposé interactif</option>
+                                <option value="AT">Atelier pratique</option>
+                                <option value="CI">Classe inversée</option>
+                                <option value="EC">Étude de cas</option>
+                                <option value="SJ">Serious game</option>
+                                <option value="CO">Co-développement</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label">Objectif de la séquence</label>
+                            <textarea name="sequence_objectif[]" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Supports & Activités</label>
+                            <textarea name="sequence_supports[]" class="form-control" rows="2" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', newSequence);
+    });
+    
+    // Déléguation d'événement pour les boutons de suppression
+    container.addEventListener('click', function(e) {
+        if (e.target.closest('.supprimer-sequence')) {
+            e.target.closest('.sequence-card').remove();
+            sequenceCount--;
+        }
+    });
+});
+</script>
+{% endblock %}

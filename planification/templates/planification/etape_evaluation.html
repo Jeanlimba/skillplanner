@@ -1,0 +1,147 @@
+<!-- planification/templates/planification/etape_evaluation.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-clipboard-check"></i> Étape 6: Évaluation & Suivi</h1>
+    <a href="{% url 'etape_programme' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<!-- Barre de progression -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="step-progress">
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-label">Qui</div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div class="step-label">En quoi</div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">3</div>
+                <div class="step-label">Par qui</div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">4</div>
+                <div class="step-label">Coût</div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">5</div>
+                <div class="step-label">Programme</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">6</div>
+                <div class="step-label">Évaluation</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Système d'Évaluation et de Suivi</h5>
+        <p class="text-muted">Complétez le dispositif d'évaluation et de suivi post-formation.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Évaluations -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Dispositif d'Évaluation</h6>
+                
+                <div class="mb-3">
+                    <label for="evaluation_diagnostique" class="form-label">Évaluation Diagnostique (avant)</label>
+                    <textarea name="evaluation_diagnostique" class="form-control" id="evaluation_diagnostique" 
+                              rows="3" placeholder="Test de positionnement, questionnaire pré-formation..."></textarea>
+                    <div class="form-text">Évaluation des prérequis et du niveau initial</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="evaluation_formative" class="form-label">Évaluation Formative (pendant)</label>
+                    <textarea name="evaluation_formative" class="form-control" id="evaluation_formative" 
+                              rows="3" placeholder="Quiz, exercices pratiques, observations..."></textarea>
+                    <div class="form-text">Évaluation continue pour réguler l'apprentissage</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="evaluation_sommative" class="form-label">Évaluation Sommative (après)</label>
+                    <textarea name="evaluation_sommative" class="form-control" id="evaluation_sommative" 
+                              rows="3" placeholder="Examen final, mise en situation, production..."></textarea>
+                    <div class="form-text">Évaluation finale des acquis</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="evaluation_froide" class="form-label">Évaluation à Froid (3 mois après)</label>
+                    <textarea name="evaluation_froide" class="form-control" id="evaluation_froide" 
+                              rows="3" placeholder="Questionnaire de satisfaction, entretien avec le manager..."></textarea>
+                    <div class="form-text">Mesure de l'impact en situation de travail</div>
+                </div>
+            </div>
+
+            <!-- Risques et contraintes -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Gestion des Risques</h6>
+                
+                <div class="mb-3">
+                    <label for="contraintes_logistiques" class="form-label">Contraintes Logistiques</label>
+                    <textarea name="contraintes_logistiques" class="form-control" id="contraintes_logistiques" 
+                              rows="2" placeholder="Salle, matériel, connexion internet..."></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="risques_pedagogiques" class="form-label">Risques Pédagogiques</label>
+                    <textarea name="risques_pedagogiques" class="form-control" id="risques_pedagogiques" 
+                              rows="2" placeholder="Niveaux hétérogènes, résistance au changement..."></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="plan_secours" class="form-label">Plan de Secours</label>
+                    <textarea name="plan_secours" class="form-control" id="plan_secours" 
+                              rows="2" placeholder="Solutions alternatives en cas de problème..."></textarea>
+                </div>
+            </div>
+
+            <!-- Suivi post-formation -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Suivi Post-Formation</h6>
+                
+                <div class="mb-3">
+                    <label for="plan_action" class="form-label">Plan d'Action Individuel</label>
+                    <textarea name="plan_action" class="form-control" id="plan_action" 
+                              rows="3" placeholder="Actions concrètes à mettre en œuvre après la formation..."></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="modalites_suivi" class="form-label">Modalités de Suivi</label>
+                    <textarea name="modalites_suivi" class="form-control" id="modalites_suivi" 
+                              rows="2" placeholder="Entretiens, observations, reporting..."></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="ressources_complementaires" class="form-label">Ressources Complémentaires</label>
+                    <textarea name="ressources_complementaires" class="form-control" id="ressources_complementaires" 
+                              rows="2" placeholder="Documentation, tutoriels, communauté de pratique..."></textarea>
+                </div>
+            </div>
+
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <strong>Félicitations !</strong> Vous avez presque terminé la planification complète de la formation.
+            </div>
+            
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'etape_programme' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Précédent
+                </a>
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-check-double"></i> Finaliser la Planification
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

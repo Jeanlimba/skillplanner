@@ -1,0 +1,103 @@
+<!-- planification/templates/planification/etape_informations_generales.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-info-circle"></i> Informations Générales</h1>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Définition de la Formation</h5>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Titre et identification -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Identification</h6>
+                <div class="mb-3">
+                    <label for="titre_formation" class="form-label">Titre de la formation *</label>
+                    <input type="text" name="titre_formation" class="form-control" id="titre_formation" 
+                           placeholder="Ex: Formation Techniques de Vente Avancées" required>
+                </div>
+            </div>
+
+            <!-- Durée et lieu -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Durée et Lieu</h6>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="duree_totale_heures" class="form-label">Durée totale (heures)</label>
+                            <input type="number" name="duree_totale_heures" class="form-control" 
+                                   id="duree_totale_heures" step="0.5" min="0">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="duree_totale_jours" class="form-label">Durée totale (jours)</label>
+                            <input type="number" name="duree_totale_jours" class="form-control" 
+                                   id="duree_totale_jours" min="0">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="lieu_formation" class="form-label">Lieu de formation</label>
+                            <input type="text" name="lieu_formation" class="form-control" 
+                                   id="lieu_formation" placeholder="Ex: Salle de formation interne">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="repartition_duree" class="form-label">Répartition de la durée</label>
+                    <textarea name="repartition_duree" class="form-control" id="repartition_duree" 
+                              rows="2" placeholder="Ex: 2 modules de 7 heures chacun"></textarea>
+                </div>
+            </div>
+
+            <!-- Participants visés -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Participants Visés</h6>
+                <div class="mb-3">
+                    <label for="participants_vises" class="form-label">Description des participants *</label>
+                    <textarea name="participants_vises" class="form-control" id="participants_vises" 
+                              rows="3" placeholder="Ex: Tous les employés du service commercial ayant moins de 2 ans d'ancienneté" required></textarea>
+                </div>
+            </div>
+
+            <!-- Justification -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Justification de la Formation</h6>
+                <div class="mb-3">
+                    <label for="situation_problematique" class="form-label">Situation à améliorer ou problématique *</label>
+                    <textarea name="situation_problematique" class="form-control" id="situation_problematique" 
+                              rows="3" placeholder="Ex: Manque de maîtrise des outils de vente modernes..." required></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="ameliorations_attendues" class="form-label">Améliorations attendues</label>
+                    <textarea name="ameliorations_attendues" class="form-control" id="ameliorations_attendues" 
+                              rows="2" placeholder="Ex: Augmentation du taux de conversion..."></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="enjeux_strategiques" class="form-label">Enjeux stratégiques</label>
+                    <textarea name="enjeux_strategiques" class="form-control" id="enjeux_strategiques" 
+                              rows="2" placeholder="Ex: Alignement avec la stratégie commerciale..."></textarea>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'creer_planification' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

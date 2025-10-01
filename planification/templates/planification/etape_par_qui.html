@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-chalkboard-teacher"></i> Étape 3: Par qui former ?</h1>
+    <a href="{% url 'etape_en_quoi' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<!-- Barre de progression -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="step-progress">
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-label">Qui</div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div class="step-label">En quoi</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">3</div>
+                <div class="step-label">Par qui</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-label">Coût</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Identification du formateur ou organisme</h5>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Section Formateur Interne -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Formateur Interne</h6>
+                <div class="mb-3">
+                    <label for="formateur_interne" class="form-label">Sélectionner un formateur interne</label>
+                    <select name="formateur_interne" id="formateur_interne" class="form-select">
+                        <option value="">Aucun formateur interne</option>
+                        {% for formateur in formateurs_internes %}
+                        <option value="{{ formateur.id }}">
+                            {{ formateur.nom_complet }} - {{ formateur.tarif_horaire }} €/h
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <div class="form-text">Choisissez un formateur interne si la formation est dispensée en interne</div>
+                </div>
+            </div>
+
+            <!-- Section Organisme Externe -->
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2">Organisme Externe</h6>
+                <div class="mb-3">
+                    <label for="organisme_externe" class="form-label">Nom de l'organisme formateur</label>
+                    <input type="text" name="organisme_externe" class="form-control" id="organisme_externe" 
+                           placeholder="Nom de l'organisme de formation">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="contact_externe" class="form-label">Coordonnées de l'organisme</label>
+                    <textarea name="contact_externe" class="form-control" id="contact_externe" rows="3"
+                              placeholder="Adresse, téléphone, email, contact..."></textarea>
+                    <div class="form-text">Renseignez les coordonnées complètes de l'organisme formateur</div>
+                </div>
+            </div>
+
+            <!-- Informations complémentaires -->
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Note :</strong> Vous pouvez soit sélectionner un formateur interne, soit renseigner un organisme externe, ou les deux si applicable.
+            </div>
+            
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'etape_en_quoi' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Précédent
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Logique pour gérer l'affichage conditionnel si nécessaire
+    const formateurInterneSelect = document.getElementById('formateur_interne');
+    const organismeExterneInput = document.getElementById('organisme_externe');
+    
+    // Vous pouvez ajouter ici de la logique JavaScript pour
+    // gérer l'affichage conditionnel des champs
+});
+</script>
+{% endblock %}
